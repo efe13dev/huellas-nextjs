@@ -4,92 +4,23 @@ interface NewsTypeTagProps {
   type: string;
 }
 
-const NewsTypeTag: React.FC<NewsTypeTagProps> = ({ type }) => {
-  // Configuración de estilos para cada tipo de noticia
-  const getTypeStyles = (
-    newsType: string,
-  ): {
-    bg: string;
-    text: string;
-    border: string;
-    shadow: string;
-    icon: string;
-  } => {
-    const normalizedType = newsType.toLowerCase();
+const URGENTE = "bg-primary text-primary-foreground";
+const BUENA = "bg-mint";
+const NORMAL = "bg-sky";
 
-    switch (normalizedType) {
-      case "urgente":
-        return {
-          bg: "bg-gradient-to-r from-red-500 to-red-600",
-          text: "text-white",
-          border: "border-red-400",
-          shadow: "shadow-red-500/25",
-          icon: "🚨",
-        };
-      case "perdido":
-        return {
-          bg: "bg-gradient-to-r from-amber-500 to-orange-500",
-          text: "text-white",
-          border: "border-amber-400",
-          shadow: "shadow-amber-500/25",
-          icon: "🔍",
-        };
-      case "encontrado":
-        return {
-          bg: "bg-gradient-to-r from-green-500 to-emerald-500",
-          text: "text-white",
-          border: "border-green-400",
-          shadow: "shadow-green-500/25",
-          icon: "✅",
-        };
-      case "adopción":
-        return {
-          bg: "bg-gradient-to-r from-purple-500 to-pink-500",
-          text: "text-white",
-          border: "border-purple-400",
-          shadow: "shadow-purple-500/25",
-          icon: "💜",
-        };
-      case "evento":
-        return {
-          bg: "bg-gradient-to-r from-blue-500 to-cyan-500",
-          text: "text-white",
-          border: "border-blue-400",
-          shadow: "shadow-blue-500/25",
-          icon: "📅",
-        };
-      case "salud":
-        return {
-          bg: "bg-gradient-to-r from-teal-500 to-green-500",
-          text: "text-white",
-          border: "border-teal-400",
-          shadow: "shadow-teal-500/25",
-          icon: "🏥",
-        };
-      case "noticia":
-      default:
-        return {
-          bg: "bg-gradient-to-r from-gray-600 to-gray-700",
-          text: "text-white",
-          border: "border-gray-500",
-          shadow: "shadow-gray-500/25",
-          icon: "📰",
-        };
-    }
-  };
-
-  const styles = getTypeStyles(type);
-
-  return (
-    <div
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${styles.bg} ${styles.text} ${styles.border} border shadow-lg ${styles.shadow} rotate-6 transform backdrop-blur-sm transition-all duration-200 hover:scale-105`}
-    >
-      <span className="text-sm" role="img" aria-label={`Icono ${type}`}>
-        {styles.icon}
-      </span>
-      <span className="uppercase tracking-wide">{type}</span>
-    </div>
-  );
+const STYLES: Record<string, string> = {
+  urgente: URGENTE,
+  perdido: "bg-yellow",
+  encontrado: BUENA,
+  adopción: BUENA,
 };
+
+const NewsTypeTag: React.FC<NewsTypeTagProps> = ({ type }) => (
+  <span
+    className={`poster px-2.5 pb-1 pt-1.5 text-xl leading-none tracking-normal ${STYLES[type.toLowerCase()] ?? NORMAL}`}
+  >
+    {type}
+  </span>
+);
 
 export default NewsTypeTag;

@@ -1,26 +1,41 @@
+import type { Metadata } from "next";
+
+import Image from "next/image";
 import { type JSX } from "react";
 
 import HelpUs from "@/components/HelpUs";
 import KnowUs from "@/components/KnowUs";
 
+export const metadata: Metadata = {
+  title: "Quiénes somos",
+};
+
 export default function Component(): JSX.Element {
   return (
-    <div className="section-decorated min-h-screen bg-gradient-to-b from-cream/40 via-background to-background">
-      <main className="container relative mx-auto space-y-12 px-4 py-12 sm:px-6 md:space-y-16 md:py-20">
-        <div className="mb-8 space-y-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
-            Sobre nosotros
-          </div>
-          <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Quiénes <span className="text-gradient">somos</span>
+    <main>
+      <div className="relative isolate overflow-clip bg-mint">
+        <Image
+          src="/hocico-trama.png"
+          alt=""
+          width={1500}
+          height={1000}
+          unoptimized
+          priority
+          className="animate-fade-in absolute -right-[10%] bottom-0 -z-10 w-[120%] max-w-none md:right-0 md:w-[56%]"
+        />
+        <div className="mx-auto max-w-[1400px] px-4 pb-[84vw] pt-10 sm:px-8 md:pb-28 md:pt-16">
+          <h1 className="poster text-[27vw] md:text-[min(16vw,15rem)]">
+            Quiénes
+            <br />
+            somos
           </h1>
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="mt-6 max-w-xs text-xl font-semibold leading-snug">
             Conoce nuestra historia, misión y cómo puedes ser parte del cambio.
           </p>
         </div>
-        <KnowUs />
-        <HelpUs />
-      </main>
-    </div>
+      </div>
+      <KnowUs />
+      <HelpUs />
+    </main>
   );
 }

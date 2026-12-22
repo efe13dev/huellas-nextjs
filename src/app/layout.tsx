@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
 
+import { Archivo, Onest } from "next/font/google";
+
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import "@fontsource-variable/onest";
 import "./globals.css";
 
+const onest = Onest({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-display",
+});
+
 export const metadata: Metadata = {
-  title: "Protectora Huellas",
+  metadataBase: new URL("https://huellas-protectora.vercel.app"),
+  title: {
+    default: "Protectora Huellas",
+    template: "%s | Protectora Huellas",
+  },
   description:
     "Protectora de animales Huellas en Murcia. Adopción, voluntariado y cuidado de mascotas abandonadas.",
   keywords: "protectora de animales, adopción, Murcia, perros, gatos, mascotas, refugio",
@@ -34,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>): React.JSX.Element {
   return (
-    <html lang="es">
+    <html lang="es" className={`${onest.variable} ${archivo.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {children}

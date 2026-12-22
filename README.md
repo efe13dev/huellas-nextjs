@@ -1,6 +1,6 @@
 # 🐾 Huellas - Plataforma de Adopción de Mascotas
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.0-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
@@ -22,10 +22,10 @@ Huellas es una plataforma moderna y accesible diseñada para conectar a mascotas
 - **Next.js 15**: Framework de React para producción
 - **TypeScript**: Tipado estático para mejor desarrollo
 - **TailwindCSS**: Framework de CSS para diseño moderno
-- **Framer Motion**: Animaciones fluidas
 - **Radix UI**: Componentes accesibles
 - **LibSQL**: Base de datos
 - **Nodemailer**: Gestión de correos electrónicos
+- **Bun**: Gestor de paquetes y ejecución de scripts
 
 ## 🚀 Inicio Rápido
 
@@ -38,7 +38,7 @@ Huellas es una plataforma moderna y accesible diseñada para conectar a mascotas
 2. **Instala las dependencias**
 
    ```bash
-   npm install
+   bun install
    ```
 
 3. **Configura las variables de entorno**
@@ -50,7 +50,7 @@ Huellas es una plataforma moderna y accesible diseñada para conectar a mascotas
 4. **Inicia el servidor de desarrollo**
 
    ```bash
-   npm run dev
+   bun run dev
    ```
 
 5. **Abre el navegador**
@@ -60,10 +60,11 @@ Huellas es una plataforma moderna y accesible diseñada para conectar a mascotas
 
 ## 📄 Scripts Disponibles
 
-- `npm run dev`: Inicia el servidor de desarrollo con Turbopack
-- `npm run build`: Construye la aplicación para producción
-- `npm run start`: Inicia el servidor de producción
-- `npm run lint`: Ejecuta el linter
+- `bun run dev`: Inicia el servidor de desarrollo con Turbopack
+- `bun run build`: Construye la aplicación para producción
+- `bun run start`: Inicia el servidor de producción
+- `bun run lint`: Ejecuta el linter
+- `bun test`: Ejecuta los tests
 
 ## 🤝 Contribuir
 

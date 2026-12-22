@@ -9,7 +9,7 @@ import tseslint from "typescript-eslint";
 export default [
   // Ignorar carpetas
   {
-    ignores: ["node_modules", ".next", "out", "coverage", ".idea"],
+    ignores: ["node_modules", ".next", "out", "coverage", ".idea", "next-env.d.ts"],
   },
 
   // Base JS y TypeScript

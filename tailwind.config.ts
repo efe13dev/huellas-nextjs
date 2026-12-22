@@ -20,6 +20,10 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -54,27 +58,11 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        "warm-orange": {
-          DEFAULT: "hsl(var(--warm-orange))",
-          foreground: "hsl(var(--warm-orange-foreground))",
-        },
-        "soft-blue": {
-          DEFAULT: "hsl(var(--soft-blue))",
-          foreground: "hsl(var(--soft-blue-foreground))",
-        },
-        "gentle-purple": {
-          DEFAULT: "hsl(var(--gentle-purple))",
-          foreground: "hsl(var(--gentle-purple-foreground))",
-        },
-        "earth-green": {
-          DEFAULT: "hsl(var(--earth-green))",
-        },
-        sand: {
-          DEFAULT: "hsl(var(--sand))",
-        },
-        cream: {
-          DEFAULT: "hsl(var(--cream))",
-        },
+        paper: "hsl(var(--paper))",
+        yellow: "hsl(var(--yellow))",
+        sky: "hsl(var(--sky))",
+        pink: "hsl(var(--pink))",
+        mint: "hsl(var(--mint))",
       },
       borderRadius: {
         lg: "var(--radius)",
